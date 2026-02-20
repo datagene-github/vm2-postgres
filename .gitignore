@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.dev
+.env.prod
+
+# Backups
+backups/
+*.sql
+*.dump
+
+# OS / editor
+.DS_Store
+*.swp

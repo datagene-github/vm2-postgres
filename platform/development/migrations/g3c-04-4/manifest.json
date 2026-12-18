@@ -1,0 +1,16 @@
+{
+  "workstream": "G3C-04-4F",
+  "authority": "vm2-postgres",
+  "scope": "Development; review-only migration lineage",
+  "rehearsal": "REHEARSAL_PASSED",
+  "rehearsal_report_sha256": "c68844c1ebb6d138606da6e94d17bba930a7b7d5d87170fd367e0cbfc29c723f",
+  "engine_candidate": "1332467069242b67b3259bddb5f88bd2e08ffda9",
+  "files": {
+    "01-expand.sql": "a9872f702d08634ba407b27b91d71c61265ae8890e7de23f8a65e809d9133320",
+    "02-configure.sql": "c92714aa8cf8c128714dd9adc8bd9f388ceca0a8be8af9c1b38829beb0897b6c",
+    "03-controller.sql": "9425dc521e249958c8e6ba84aa0a0a5c4779617ec95f903bb409aac6a9a25154",
+    "04-dispatch.sql": "31cbf2676e50a68daf179a9577baac1b867b3a8bfcd564dd126200ad129281ce",
+    "05-remove-frequency.sql": "7f7443784bad2d692c569038cbc52b1a6dbc95a08ad6537629bf1119d47a7d0e",
+    "06-observation.sql": "1d882b235c2db76fd41db982854eb84a590100cc995e7d8865d8fa9d9afb62d6"
+  }
+}

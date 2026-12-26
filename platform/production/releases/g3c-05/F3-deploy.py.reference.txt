@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""G3C-05F3: authorized schema promotion; no runtime or HBA activation."""
+import argparse, fcntl, hashlib, json, os, pathlib, re, socket, subprocess, sys
+ROOT=pathlib.Path(__file__).resolve().parent
+HOST='vm2-data-plane'
+CID='a2c3cbc1ef62d14add6aaa38550f3db09285a00bbbf41afacc17cda8ca9fc56e'
+IMAGE='sha256:90a8782b2360b0f3839e977351daeccdd96cb42beb721f7c971e51f4056442cd'
+P='datagene_platform_prod'; A='datagene_prod'
+BACKUP='g3c-05f1-production-backup-G0OvGM'
+BASE='g3c-05b1-au11q2j9'
+ROLES=['datagene_storage_'+r+'_prod' for r in ('discovery','register','provision','runtime','authority')]+['datagene_extraction_'+r+'_prod' for r in ('control','load','runtime','authority','receipt')]+['datagene_scheduler_prod']
+BATCHES={'foundation':'0908f25c9b67faa54c277d8e257f4ea68ce7c7d048e341d75435f2ab50d11b0c','workspace':'fa96af1c9c9ba37cb65b72f670690be8f4535b135da0cc806dabd72ca1b94f34','scheduling':'f880a4bed1f08ebd955dcdec9a77efa794be0ee542b994a2a61741b05aba16ae'}
+class Stop(Exception):pass
+def need(ok,msg):
+    if not ok: raise Stop(msg)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def filehash(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+def lit(x):return "'"+x.replace("'","''")+"'"
+def read(p):return json.loads(p.read_text())
+def verify_files():
+    found={}
+    for line in (ROOT/'SHA256SUMS').read_text().splitlines():
+        h,n=line.split('  ',1);p=ROOT/n
+        need(re.fullmatch('[0-9a-f]{64}',h) and not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts and n not in found,'Unsafe manifest')
+        need(p.is_file() and not p.is_symlink() and filehash(p)==h,'Package integrity failure: '+n)
+        found[n]=h
+    need(set(found)=={str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file() and p.name!='SHA256SUMS'},'Unexpected package files')
+    for n,h in BATCHES.items():need(found['sql/'+n+'.sql']==h,'Accepted batch identity mismatch')
+    m=read(ROOT/'ledger.json')
+    need([x['number'] for x in m]==list(range(28,64)) and len({x['name'] for x in m})==36,'Unexpected ledger manifest')
+    for x in m:
+        need(x['target']==(A if x['number'] in (54,58,60) else P),'Wrong target')
+        need(re.fullmatch(r'[0-9]{3}_[a-z0-9_]+\.sql',x['name']),'Invalid migration filename')
+        if x['number']>=53: need(found['sql/'+x['name']]==x['candidate_sha256'],'Candidate hash mismatch')
+    need(m[-1]['candidate_sha256']=='cb471a36a2928d8af1cbbcd7e6d708dd50632219d5f64ff37064ca4b36633e47','Corrected 063 missing')
+    return m
+def gate():
+    need(socket.gethostname().split('.')[0]==HOST,'VM2 only')
+    p=subprocess.run(['docker','inspect','--format','{{.Id}} {{.Image}} {{.State.Running}}','postgres-prod'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,check=True)
+    need(p.stdout.decode().strip().split()==[CID,IMAGE,'true'],'Production identity/state changed')
+def verify_backup(root):
+    b=root/BACKUP
+    need((b/'STATUS').read_text().strip()=='BACKUP_COMPLETE','Fresh backup gate missing')
+    actual={}
+    for line in (b/'SHA256SUMS').read_text().splitlines():
+        h,n=line.split('  ',1)
+        need(n in ('production-roles.sql',P+'.dump',A+'.dump') and n not in actual,'Unexpected backup manifest')
+        need(re.fullmatch('[0-9a-f]{64}',h) and filehash(b/n)==h,'Backup checksum failure')
+        actual[n]=h
+    need(len(actual)==3,'Incomplete backups')
+def verify_rehearsal(root):
+    base=root/BASE
+    for d,h,status in [('g3c-05b2a-foundation',BATCHES['foundation'],'ISOLATED_FOUNDATION_REHEARSAL_PASSED'),('g3c-05b2b1-workspace-platform',BATCHES['workspace'],'ISOLATED_WORKSPACE_PLATFORM_REHEARSAL_PASSED'),('g3c-05b2d2-clean-scheduling','80cc7df144e0662e8708f3c7e967b212caa2c410ea4f695ba1aae25b58a75a59','ISOLATED_CLEAN_SCHEDULING_BASELINE_PASSED')]:
+        e=base/d;s=read(e/'summary.json')
+        need(s['status']==status and s['candidate_batch_sha256']==h and filehash(e/'candidate-batch.sql')==h,'Rehearsal evidence mismatch: '+d)
+    s=read(base/'g3c-05b2c1-r2-recovery'/'summary.json')
+    need(s['status']=='ISOLATED_EXTRACTION_AUTHORITY_RECOVERY_PASSED' and s['platform_ledger_records']==36 and s['migration_063_committed'] is True,'Extraction recovery evidence mismatch')
+    s=read(base/'g3c-05b2b2-analytics-authority'/'summary.json')
+    need(s['status']=='ISOLATED_ANALYTICS_AUTHORITY_REHEARSAL_PASSED' and s['synthetic_fixture_cleaned'] is True,'Analytics authority evidence mismatch')
+def args(db):
+    need(db in (P,A),'Invalid DB')
+    return ['docker','exec','-i',CID,'psql','-X','-w','-qAt','-U','postgres','-d',db,'-v','ON_ERROR_STOP=1','--single-transaction','-f','-']
+def query(db,sql):
+    gate()
+    p=subprocess.run(args(db),input=("SET TRANSACTION READ ONLY; SET LOCAL statement_timeout='30s';\n"+sql).encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    need(p.returncode==0,'Read-only validation failed: '+db)
+    return p.stdout.decode().strip()
+def ledger_insert(x):
+    vals=[x['name'],x['candidate_sha256'],x['source_commit'],x['target'],'G3C-05F3 accepted production candidate; historical source SHA256 '+x['source_sha256']]
+    return 'INSERT INTO public.schema_migrations(migration_id,checksum_sha256,source_commit,target_database,description) VALUES('+','.join(map(lit,vals))+');'
+def sql(name):return (ROOT/'sql'/name).read_text()
+def plan(m):
+    # Analytics authority objects only; credentials, HBA, mappings, dedicated role login and activation grants deferred.
+    yield 'foundation_028_044',P,sql('foundation.sql')
+    yield 'workspace_045_052',P,sql('workspace.sql')
+    yield 'analytics_authority_schema',A,sql('analytics-authority.sql')
+    for x in m[25:]:
+        n=x['number'];s=sql(x['name'])
+        if n==54:yield '054_analytics',A,s
+        elif n==55:yield '055_record_054_055',P,s+'\n'+ledger_insert(m[26])+'\n'+ledger_insert(x)
+        elif x['target']==A:
+            yield f'{n:03d}_analytics',A,s
+            yield f'{n:03d}_platform_ledger',P,ledger_insert(x)
+        else:yield f'{n:03d}_platform',P,s+'\n'+ledger_insert(x)
+    yield 'scheduling_disabled',P,sql('scheduling.sql')
+def preflight():
+    for db in (P,A):
+        need(query(db,"SELECT current_database()="+lit(db)+" AND current_user='postgres' AND NOT pg_is_in_recovery();")=='t','Target database identity mismatch')
+    tables=read(ROOT/'baseline-tables.json')
+    actual=json.loads(query(P,"SELECT json_agg(c.relname ORDER BY c.relname COLLATE \"C\") FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r';"))
+    need(actual==sorted(tables) and len(actual)==53,'Production baseline table inventory changed')
+    need(query(P,"SELECT to_regclass('public.schema_migrations') IS NULL AND to_regclass('public.data_source_registrations') IS NULL AND to_regnamespace('extraction_runtime') IS NULL AND NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname IN ("+','.join(map(lit,ROLES))+"));")=='t','Platform already migrated or new roles exist')
+    need(query(A,"SELECT to_regclass('public.bronze_ingestion_receipts') IS NULL AND to_regnamespace('extraction_runtime') IS NULL AND to_regclass('public.workspace_bronze_provisioning_authorisations') IS NULL AND NOT EXISTS(SELECT 1 FROM pg_foreign_server WHERE srvname IN ('datagene_platform_authority_prod','datagene_extraction_authority_prod'));")=='t','Unexpected analytics state')
+def analytics_metadata():
+    sql = "SELECT coalesce(jsonb_object_agg(c.oid::text,jsonb_build_array(n.nspname,c.relname,c.relkind,c.relowner,c.relacl::text)), '{}'::jsonb) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname NOT IN ('pg_catalog','information_schema') AND n.nspname NOT LIKE 'pg_toast%' AND n.nspname NOT LIKE 'pg_temp%';"
+    return json.loads(query(A,sql))
+def postflight(m):
+    actual=json.loads(query(P,"SELECT jsonb_object_agg(migration_id,jsonb_build_array(checksum_sha256,source_commit,target_database)) FROM public.schema_migrations;"))
+    need(actual=={x['name']:[x['candidate_sha256'],x['source_commit'],x['target']] for x in m},'Final ledger mismatch')
+    roles=query(P,"SELECT count(*)=11 AND bool_and(NOT rolcanlogin AND NOT rolsuper AND NOT rolcreaterole AND NOT rolcreatedb AND NOT rolreplication AND NOT rolbypassrls) FROM pg_roles WHERE rolname IN ("+','.join(map(lit,ROLES))+");")
+    need(roles=='t','Dedicated roles not disabled')
+    need(query(P,"SELECT NOT EXISTS(SELECT 1 FROM public.execution_handlers WHERE enabled) AND NOT EXISTS(SELECT 1 FROM public.schedule_definitions) AND NOT EXISTS(SELECT 1 FROM public.schedule_executions) AND NOT EXISTS(SELECT 1 FROM public.data_source_registrations) AND NOT EXISTS(SELECT 1 FROM public.platform_graph_connections) AND NOT EXISTS(SELECT 1 FROM public.ingestion_runs) AND NOT EXISTS(SELECT 1 FROM public.ingestion_files);")=='t','Unexpected new execution or records')
+    need(query(A,"SELECT NOT EXISTS(SELECT 1 FROM public.bronze_ingestion_receipts) AND NOT EXISTS(SELECT 1 FROM public.workspace_bronze_provisioning_authorisations);")=='t','Unexpected analytics seed')
+    for db in (P,A):
+        need(query(db,"SELECT NOT EXISTS(SELECT 1 FROM pg_user_mappings WHERE srvname IN ('datagene_platform_authority_prod','datagene_extraction_authority_prod','datagene_extraction_receipts_prod'));")=='t','Unexpected FDW activation')
+def main():
+    os.umask(0o077); parser=argparse.ArgumentParser();parser.add_argument('--apply-authorised-production',action='store_true',required=True);parser.parse_args()
+    m=verify_files();gate()
+    root=pathlib.Path.home()/'datagene-secure-backups'/'releases'
+    verify_backup(root);verify_rehearsal(root)
+    e=root/'g3c-05f3-production-schema-promotion'
+    with (root/'g3c-05f3.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        need(not e.exists(),'Prior F3 attempt exists; inspect journal, never rerun blindly')
+        preflight(); before=analytics_metadata()
+        e.mkdir(mode=0o700)
+        state={'status':'IN_PROGRESS','committed':[],'pending':None,'production_container':CID}
+        def save():
+            tmp=e/'journal.tmp'
+            with tmp.open('w') as f:
+                json.dump(state,f,indent=2);f.flush();os.fsync(f.fileno())
+            os.replace(tmp,e/'journal.json')
+        save()
+        print('PRIVATE_EVIDENCE:',e,flush=True)
+        try:
+            for name,db,content in plan(m):
+                gate();state['pending']={'name':name,'target':db,'sha256':sha(content.encode())};save()
+                print('APPLY:',name,'->',db,flush=True)
+                prefix="SET LOCAL lock_timeout='5s'; SET LOCAL statement_timeout='120s';\n"
+                with (e/(name+'.log')).open('xb') as log:
+                    proc=subprocess.run(args(db),input=(prefix+content).encode(),stdout=log,stderr=log)
+                need(proc.returncode==0,'SQL transaction failed or outcome unknown: '+name)
+                state['committed'].append(state['pending']);state['pending']=None;save()
+                print('PASS: committed',name,flush=True)
+            postflight(m);after=analytics_metadata();need(all(after.get(k)==v for k,v in before.items()),'Pre-existing analytics relation metadata changed');gate()
+            state['status']='PRODUCTION_SCHEMA_PROMOTION_PASSED';save()
+            print(json.dumps({'status':state['status'],'numbered_ledger_records':36,'scheduling_fragments':6,'dedicated_logins_enabled':False,'fdw_credentials_configured':False,'scheduler_handler_enabled':False,'customer_data_seeded':False,'existing_analytics_metadata_preserved':True,'existing_container_restarted':False,'portal_deployed':False},indent=2),flush=True)
+        except BaseException:
+            state['status']='STOPPED_REVIEW_REQUIRED';save();raise
+if __name__=='__main__':
+    try:main()
+    except Exception as exc:
+        print('STOP:',str(exc) if isinstance(exc,Stop) else type(exc).__name__,flush=True);sys.exit(1)

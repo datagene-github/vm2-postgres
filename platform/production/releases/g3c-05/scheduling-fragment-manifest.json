@@ -1,0 +1,38 @@
+[
+  {
+    "name": "01-expand.sql",
+    "source_commit": "900b3ff5c341cc847c0740a302261e35752b1ff9",
+    "source_sha256": "a9872f702d08634ba407b27b91d71c61265ae8890e7de23f8a65e809d9133320",
+    "candidate_sha256": "91a202b7bf971e3c9ef76449acc161bbe67b03cb8b4082311d0d78e4a3a9695a"
+  },
+  {
+    "name": "02-configure.sql",
+    "source_commit": "900b3ff5c341cc847c0740a302261e35752b1ff9",
+    "source_sha256": "c92714aa8cf8c128714dd9adc8bd9f388ceca0a8be8af9c1b38829beb0897b6c",
+    "candidate_sha256": "1115abcce7031913152bba7f50ee1881d4b2e4dd92ee2711927e545486b7eb32"
+  },
+  {
+    "name": "03-controller.sql",
+    "source_commit": "900b3ff5c341cc847c0740a302261e35752b1ff9",
+    "source_sha256": "9425dc521e249958c8e6ba84aa0a0a5c4779617ec95f903bb409aac6a9a25154",
+    "candidate_sha256": "693c87ed6dc4eae3560a035339c1108cf492d05298f7f5cb3332460f72b1de78"
+  },
+  {
+    "name": "04-dispatch.sql",
+    "source_commit": "900b3ff5c341cc847c0740a302261e35752b1ff9",
+    "source_sha256": "31cbf2676e50a68daf179a9577baac1b867b3a8bfcd564dd126200ad129281ce",
+    "candidate_sha256": "c4440c17f3906ad64365d94f153111f089bd6435cc1e6134dbb45f37be9b501f"
+  },
+  {
+    "name": "05-remove-frequency.sql",
+    "source_commit": "900b3ff5c341cc847c0740a302261e35752b1ff9",
+    "source_sha256": "7f7443784bad2d692c569038cbc52b1a6dbc95a08ad6537629bf1119d47a7d0e",
+    "candidate_sha256": "7f4767a891455b0973ef30bc490f6f82a9264cb7c109903eed521be4c3fc8615"
+  },
+  {
+    "name": "06-observation.sql",
+    "source_commit": "900b3ff5c341cc847c0740a302261e35752b1ff9",
+    "source_sha256": "1d882b235c2db76fd41db982854eb84a590100cc995e7d8865d8fa9d9afb62d6",
+    "candidate_sha256": "bc06414a047e7ea3eb6e00dc595d21a3a2dec9cc1777a74e09821d2faee7d568"
+  }
+]

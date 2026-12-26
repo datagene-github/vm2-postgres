@@ -1,0 +1,290 @@
+[
+  {
+    "name": "028_flat_file_source_registry.sql",
+    "source_sha256": "d172aa540aaac4a4e74dd4f7ac35e7046f28e229b15e920a2d94f9506de6676d",
+    "candidate_sha256": "c2ae4cd0e19224c4685e3767dcd91d5c17ea661e162b04e722f48539e232f58b",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 28,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "029_workspace_schema_registry.sql",
+    "source_sha256": "07d63bbffd03bb3e303169400e2bc443b88058e66b19d9f36e65dd9177132d82",
+    "candidate_sha256": "12b1175b05847a60078d91706ba2954f0ab46bf4b8e18538ea4880aa8cb98946",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 29,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "030_platform_graph_connections.sql",
+    "source_sha256": "dad88567eb7da36cd30d9ca2601dad0551cfed9627d09fde78e222569c632aa7",
+    "candidate_sha256": "155eacdf521400a478db24a6f3f657d73302c577d44f23d26d0d179533af24bb",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 30,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "031_graph_connection_source_relationship.sql",
+    "source_sha256": "37d3490f588f1462b232f5d36721ebefd71597f62afe3fe777ccb0c6dc0f0c71",
+    "candidate_sha256": "3a41e12071743d87497efc5f2a923d426e097b2e9e88359652382605d0c02e1a",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 31,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "032_graph_workspace_authorizations.sql",
+    "source_sha256": "e71f6b518447333b2ecf48fcbd71178ad34de486353c7ef39b2de431b79e6493",
+    "candidate_sha256": "785bd1adf4e8af6e0395e48a26c5bceb19ed08e70fdece170be128b8e2a45842",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 32,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "033_graph_credential_expiry_audit.sql",
+    "source_sha256": "eca5cc82134e9377bbcb18f5eb6899ba6d2cbf45a8d14adcf0257d59c4879b65",
+    "candidate_sha256": "fc167bdcdba5bfc3bdfbac29917f43ca9d6d64aafc58740409c00556714f7b31",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 33,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "034_graph_grant_extraction_guard.sql",
+    "source_sha256": "0aad675fba09f0ac07ae800369afce52b09b9d8f1e1f8dfd984464a5a79dbacc",
+    "candidate_sha256": "3d27f20eb0360bb2c506174c2f7c5ca925523276607b8376fab3c051762747aa",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 34,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "035_flat_file_folder_verification.sql",
+    "source_sha256": "d1445daf108632c4be760dc617c29b6f186dd81f0484dba7546e93177acf8686",
+    "candidate_sha256": "46e48ab3d85fd30b922441f62e73048b9591506317085a5de10d3d0e63d7c65c",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 35,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "036_require_source_graph_connection.sql",
+    "source_sha256": "073bdad976ccad9fefd006ac9b3a8c86698d28b6c4cb46cc1fb78565ddfeb274",
+    "candidate_sha256": "1f4dac52a9eb72e14a6a74d906ac01a98bc114cae9576d49517c603ea2324bd4",
+    "source_commit": "6b9d68e54df780c79b3c463d347e4315a67dfdd9",
+    "number": 36,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "037_graph_managed_credentials.sql",
+    "source_sha256": "bf3a77d53ab1c14e2a19326a99395d4ef5773df772a70fcee894b1294c0c11e6",
+    "candidate_sha256": "9a53f7a3c39a3ea6262ddff81bfe49766ce8ac994dfbcbd0ed4ccebd2aaa7578",
+    "source_commit": "92863a499c29273057a8e298a1b3b448b6376474",
+    "number": 37,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "038_flat_file_source_foundation.sql",
+    "source_sha256": "e57e5832b37f057e1147780e800dc1a7f08fa0986ac12ecf790ef305a2d9e4a8",
+    "candidate_sha256": "7fbc0d3815808b1a0499b69107a1170da3466551b36b641206ce4e33791612fd",
+    "source_commit": "7f5a34b351637b034c6de1f564696e7c9f96fce4",
+    "number": 38,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "039_flat_file_source_lifecycle.sql",
+    "source_sha256": "0a13c6feba4d227cb4e8aaf1d60910b99f0e98b402982dc32385a6cd2fdbff02",
+    "candidate_sha256": "a75f58c41497dd750e68204146796f108f3f9315a313da61c07f9f5a3a972311",
+    "source_commit": "7f5a34b351637b034c6de1f564696e7c9f96fce4",
+    "number": 39,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "040_flat_file_source_integrity.sql",
+    "source_sha256": "c8daea7c1450d895bbf3c47a6ae572995192676d5a6720a3dba42e10b2353469",
+    "candidate_sha256": "8596b1a43f5e699c319382f70884f88deda6c1c055a1a638d3a56526a48aac9c",
+    "source_commit": "7f5a34b351637b034c6de1f564696e7c9f96fce4",
+    "number": 40,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "041_flat_file_source_security.sql",
+    "source_sha256": "ad8d61b02565d78e85326543840e1c98cb482d6f83240de6f997b1860979c858",
+    "candidate_sha256": "72f38942e02dafd5752616da1df8a04832657ac3389ccf7270bb711cd75de6eb",
+    "source_commit": "7f5a34b351637b034c6de1f564696e7c9f96fce4",
+    "number": 41,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "042_flat_file_eligibility_view_permissions.sql",
+    "source_sha256": "59d70c535e71a4eb25cdf3fd917524853c3f028a653fcf7235e2ccbecb7a5d0a",
+    "candidate_sha256": "44534c462e09c50bed240e7503e14af236794bc66524208f4eb94ec381873ae0",
+    "source_commit": "aea61f8c79f859dd88fbfe26e77832e424396e29",
+    "number": 42,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "043_source_registry_catalogue.sql",
+    "source_sha256": "0ea82cd2d129abce50ad93d11080d737381aee4ead38e5b0dda90e5ba5cc95e8",
+    "candidate_sha256": "00c6c5f7d1687b5733f80bddb69f0aee81b29750ba0dd6e0be9294feea9c7196",
+    "source_commit": "ff322f2a3a26afa0773894e2eb420e522c1c0dfe",
+    "number": 43,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "name": "044_api_analytics_source_discovery.sql",
+    "source_sha256": "67c87699215965aa48d22df3c7ff6c42d88b4bc58bbe4363778110d201a0da62",
+    "candidate_sha256": "ae1e0145dc31226470fb9be2e0c7ba11c977b291a4c1d17a26f7b7a72eb14136",
+    "source_commit": "3dd5edf0f46ea708ed7245f9c338a97f8ed14e23",
+    "number": 44,
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 45,
+    "name": "045_workspace_bronze_schema_registry.sql",
+    "source_sha256": "c13ef9a363c3bf77afdfc9b4b82fcfd938f126c7aac9712f2f9d6ee42f3b17d7",
+    "source_commit": "43b4d1f0c48982772da3e1e5099860a9fd6bf558",
+    "candidate_sha256": "4fd585a1121e73b18998ae2e96671b4b812aefaeba02fc313276be20ebfec3f8",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 46,
+    "name": "046_workspace_bronze_registration.sql",
+    "source_sha256": "0d56e708396a303a59441c73a3c9b547e8718474c492ceb9943a9586e2750668",
+    "source_commit": "65c248fda36998aaf95dd7a2cd8aae8193306025",
+    "candidate_sha256": "075bd39057b4e6bb4745ea91f7a6bd42b6584b94ccd55a047a01678fed362758",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 47,
+    "name": "047_workspace_bronze_provisioning.sql",
+    "source_sha256": "91e28e5f3a6b764759a27541d41f020bbc77014cfef536230579aafdcb23d1c4",
+    "source_commit": "f22a294edd2b69696f00aa486880fab1c3422719",
+    "candidate_sha256": "e4ac9221fa257d9c4d7de8d7914db3bba6f041bf96d677da3264b46fd8fab398",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 48,
+    "name": "048_zipyard_standard_bronze_schema.sql",
+    "source_sha256": "c107258bd300ff5df47ae3f1a439827b4761c6ee22e6ee614e171860311bd042",
+    "source_commit": "41f6fe70815934a3e3730e8af081e10f8824dcaf",
+    "candidate_sha256": "43accaf901b24076858d96999815429a593bf932ec68b6f8b3d4304a4d76a115",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 49,
+    "name": "049_workspace_bronze_security_acceptance.sql",
+    "source_sha256": "d143f2f726b48703d0d63421acbabeb7aa43d30fb07f60ca56c82a36dd6ee326",
+    "source_commit": "ff28d5c02c46698c18fd77aaa24c5d1361de4c09",
+    "candidate_sha256": "df2b24180c3988b1dc4d549b1d7f66d706362dd930c7b94b4caa41d363e6e653",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 50,
+    "name": "050_source_dataset_catalogue.sql",
+    "source_sha256": "4e870017c28adb4fa6beb5c6526b0887257bb79599af7079a6c761fb18f26715",
+    "source_commit": "baded157891ba81545dbde136a13f09e8b8edcba",
+    "candidate_sha256": "06bb98a9e0ee759806128f8cd7e431ffb56a96bd03aa0c9f44d8213a65455ab6",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 51,
+    "name": "051_source_dataset_integrity.sql",
+    "source_sha256": "1ed3439d037a90b0bd5eef58c6b8b758e86082dac0f5c9b8970937241767edc2",
+    "source_commit": "61cb1414dcefd1bbd93b9e042c17d8552129f701",
+    "candidate_sha256": "f16f7fed1ab04c630e36657838e88c2754d9cd05b5d050c01490ee94edee9030",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 52,
+    "name": "052_portal_workspace_bronze_registry_read.sql",
+    "source_sha256": "01760a0957e7eecdfdbe17d4c544335bbf540be1c0ca077e0f13af4829d66f7e",
+    "source_commit": "8e6897eb898463725f4f2be49f923d126b1cfd77",
+    "candidate_sha256": "8ddcc0cf2ddca30edf84ca6e1a391cf81105bb70e7477e6be873c8538d61d9ac",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 53,
+    "name": "053_extraction_control_foundation.sql",
+    "source_sha256": "504d11bd4f3846a5a72e685d1e3a674ae96b3dd0b22c4fcedd78bce7f62d3102",
+    "source_commit": "4148655efe57f75b9a80dbc5c2fad6df89e26da4",
+    "candidate_sha256": "3d7ec49e336dd5a736ca492ca09b0d9b4106a34c4e120564d00693906dcd840a",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 54,
+    "name": "054_bronze_ingestion_receipts.sql",
+    "source_sha256": "f808c65dce08fad1c6b4b46cfa0fa0578370eb31b0913e0ab23d035d617ca728",
+    "source_commit": "4148655efe57f75b9a80dbc5c2fad6df89e26da4",
+    "candidate_sha256": "1b209454159ce4e0d4d1550c4b8a669e290eadd2d1358a4bd8ca5b8599d6800d",
+    "target": "datagene_prod"
+  },
+  {
+    "number": 55,
+    "name": "055_analytics_migration_ledger_reconciliation.sql",
+    "source_sha256": "0f3550c1dd2274d7d664b50e0a98d9937ef2f007707d634fd21d0d1283be8eee",
+    "source_commit": "6e04e6437f97bc7b69bc58debed0a88ff20c78ca",
+    "candidate_sha256": "fff513bb1316c6b15e2ef79bd7f6178b9d15146a983ca6a20cfb260d0f988751",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 56,
+    "name": "056_extraction_platform_runtime.sql",
+    "source_sha256": "69f1f44c0cd5980fe0f6e11d337626f6f71dd264d374a35f39884cd9a2e056f3",
+    "source_commit": "b0ff824797f3230c2e8904056ecd4321d9f23b7d",
+    "candidate_sha256": "2283e987e085d6d2743509a0bd04765c465610b7ef641c47728c30625da65f73",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 57,
+    "name": "057_extraction_platform_authority.sql",
+    "source_sha256": "e81794340b96ce2169a09b5dbde412e1f243ed27e87db28641fc6a2b0da60acf",
+    "source_commit": "18d7d42c1387e21976a038e579180e088df9fe9d",
+    "candidate_sha256": "d1244ad3339c18cf619ce7e2ec1a3df97eb837e61837e450485c4ea68c9ec19a",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 58,
+    "name": "058_atomic_bronze_loading.sql",
+    "source_sha256": "c96df10cdfa4a9c1cbeef13d968f56b36fec9c84a97feeee69e4715380f56cec",
+    "source_commit": "18d7d42c1387e21976a038e579180e088df9fe9d",
+    "candidate_sha256": "f23fd0f074d134995fc505e8f505c6dba92b419e8a5f107a2c5a8192f814dbbc",
+    "target": "datagene_prod"
+  },
+  {
+    "number": 59,
+    "name": "059_extraction_recovery_controls.sql",
+    "source_sha256": "a760e68be394a8df4ebd75c14b5750929e730d2cf0c61ae81d0b824038e1d2fe",
+    "source_commit": "01342a8e5facec251323dfb4872d056f9a319630",
+    "candidate_sha256": "531e9d7d778c8fb78c26c6ea1a212c4cf79a80af79f035990d85b3abee87ec9e",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 60,
+    "name": "060_bronze_loader_hardening.sql",
+    "source_sha256": "d02342063a5a2ee7444959361d0352a05c5c3108a3bb4510506b41a42bd4b264",
+    "source_commit": "01342a8e5facec251323dfb4872d056f9a319630",
+    "candidate_sha256": "843a42e0409066ea90d2961b02b70aa0c9b1069055e4d2df371b3c3b6ab25fd2",
+    "target": "datagene_prod"
+  },
+  {
+    "number": 61,
+    "name": "061_grant_portal_graph_extraction_authority.sql",
+    "source_sha256": "895507f53f2345a5c0e34ea18620a89f28f4690e212e6428a8b996cc10c223b7",
+    "source_commit": "ae41253c076e276390108d8288f31a6b6ae9e553",
+    "candidate_sha256": "5ac94a65189e77942727e61de76da374126be60d24f74fc70de3762f95a12708",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 62,
+    "name": "062_receipt_gated_archive_authority.sql",
+    "source_sha256": "ac9ae783af1a9fd13493cad4b98f1a8acb401117a60546bd8a187b25451c0ad1",
+    "source_commit": "42285a318f8cf912d0cc538a6c9c9ec58cf0adb5",
+    "candidate_sha256": "0c03171b5ae2f428ce7f17298e8a5eb4b61bb7ed5da1e6c6c4d99cbc3ce37db9",
+    "target": "datagene_platform_prod"
+  },
+  {
+    "number": 63,
+    "name": "063_bind_archive_destination.sql",
+    "source_sha256": "e27dd09b80456ad482ada8e05c76ad342b9b982f01e90eec40384eca940b0116",
+    "source_commit": "a9527280fb0f9b70f428399dcb3ec0d858733d13",
+    "candidate_sha256": "cb471a36a2928d8af1cbbcd7e6d708dd50632219d5f64ff37064ca4b36633e47",
+    "target": "datagene_platform_prod"
+  }
+]
